@@ -1,0 +1,33 @@
+# Dependencies and build artifacts
+node_modules
+dist
+build
+coverage
+
+# Git and IDE files
+.git
+.gitignore
+.vscode
+.idea
+*.swp
+*.swo
+
+# Environment files and logs (inject env vars at runtime instead)
+.env
+.env.*
+logs
+*.log
+npm-debug.log*
+
+# Tests and project documentation
+tests
+vitest.config.mts
+eslint.config.mjs
+.prettierrc
+.prettierignore
+.editorconfig
+README.md
+
+# Docker files
+Dockerfile
+.dockerignore
