@@ -1,28 +1,28 @@
-FROM node:22-alpine as Base
+FROM node:22-alpine as base
 
 
 # Stage 1: Build Stuff
-FROM Base as Builder
+FROM base as builder
 
 WORKDIR /build
 
 COPY package*.json ./
+RUN npm ci
 
-RUN npm install
-
+COPY tsconfig.json tsconfig.build.json ./
 COPY src/ src/
 
 RUN npm run build
 
 # Stage 2: Runner
 
-FROM Base as Runner
+FROM base as runner
 
 WORKDIR /app
 
-COPY --from=Builder /build/package*.json ./
-COPY --from=Builder /build/dist /dist
+COPY --from=builder /build/package*.json ./
+RUN npm ci --omit=dev
 
-RUN npm install --omi=dev
+COPY --from=builder /build/dist ./dist
 
 CMD ["npm", "start"]
