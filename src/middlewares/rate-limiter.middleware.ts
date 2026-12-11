@@ -1,4 +1,4 @@
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 import { appConfig } from '../config';
 import type { ApiErrorResponse } from '../types';
 

@@ -3,6 +3,8 @@
     "target": "ES2022",
     "module": "CommonJS",
     "moduleResolution": "Node",
+    "ignoreDeprecations": "6.0",
+    "types": ["node"],
     "lib": ["ES2022"],
     "rootDir": ".",
     "outDir": "./dist",
@@ -21,6 +23,6 @@
     "removeComments": true,
     "isolatedModules": true
   },
-  "include": ["src/**/*.ts", "tests/**/*.ts", "vitest.config.ts"],
+  "include": ["src/**/*.ts", "tests/**/*.ts", "vitest.config.mts"],
   "exclude": ["node_modules", "dist", "coverage"]
 }

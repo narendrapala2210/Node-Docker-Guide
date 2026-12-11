@@ -2,7 +2,7 @@ import dotenv from 'dotenv';
 import { z } from 'zod';
 import type { NodeEnv } from '../types';
 
-dotenv.config();
+dotenv.config({ quiet: true });
 
 const parseBooleanEnv = (defaultValue: boolean) =>
   z
@@ -38,12 +38,8 @@ const envSchema = z.object({
   RATE_LIMIT_WINDOW_MS: z.coerce.number().int().min(1000).default(900000),
   RATE_LIMIT_MAX_REQUESTS: z.coerce.number().int().min(1).default(100),
 
-  LOG_LEVEL: z
-    .enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'])
-    .optional(),
-  LOG_PRETTY: z
-    .union([z.boolean(), z.enum(['true', 'false', '1', '0', ''])])
-    .optional(),
+  LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).optional(),
+  LOG_PRETTY: z.union([z.boolean(), z.enum(['true', 'false', '1', '0', ''])]).optional(),
 });
 
 const parseCorsOrigins = (rawOrigins: string): '*' | string[] => {
